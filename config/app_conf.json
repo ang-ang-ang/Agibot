@@ -1,0 +1,12 @@
+{
+  "aarch64": {
+    "gdk_config_path": "/home/agi/app/gdk/config/",
+    "cam_dev_conf_path": "/home/agi/app/conf/deploy/develop/",
+    "camera_config_path": "/data/parameters/sensor/"
+  },
+  "x86_64": {
+    "gdk_config_path": "~/.cache/agibot/app/gdk/config/",
+    "cam_dev_conf_path": "~/.cache/agibot/app/conf/deploy/develop/",
+    "camera_config_path": "~/.cache/agibot/app/data/parameters/sensor/"
+  }
+}

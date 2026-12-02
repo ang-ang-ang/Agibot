@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/slam_example.dir/src/slam_example.cpp.o -o slam_example   -L/home/agi/app/gdk/build_dep/cpp/x86_64/lib  -Wl,-rpath,/home/agi/app/gdk/build_dep/cpp/x86_64/lib -lgdk_adapter 

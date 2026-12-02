@@ -1,0 +1,36 @@
+# CoRobot AtomicSkills 模式配置
+
+# 原子技能节点列表
+skills:
+  - skill_name: "pick_rl_left"
+    host: "127.0.0.1"
+    port: 8763
+    state_publish_frequency: 10.0  # 10Hz 定频上报状态
+    step_interval: 1            # RPC 调用间隔 1s (1Hz)
+  
+  - skill_name: "place_rl_left"
+    host: "127.0.0.1"
+    port: 8764
+    state_publish_frequency: 0.0   # 立即上报（每次 RPC 完立即发布）
+    step_interval: 1            # RPC 调用间隔 1s (1Hz)
+
+# 数据流配置
+enabled_streams:
+  camera:
+    # 01与02共有相机
+    head: true
+    head_depth: false
+    hand_left: true
+    hand_right: true
+    hand_left_depth: false
+    hand_right_depth: false
+    head_left_fisheye: false
+    head_right_fisheye: false
+    # 02独有相机
+    head_stereo_right: false
+    head_stereo_left: false
+    head_back_fisheye: false
+    hand_left_upper_color: false
+    hand_left_lower_color: false
+    hand_right_upper_color: false
+    hand_right_lower_color: false

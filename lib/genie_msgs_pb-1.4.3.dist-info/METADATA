@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: genie_msgs_pb
+Version: 1.4.3
+Summary: Protocol buffer message definitions for Genie Robotics
+Home-page: https://github.com/genie-robotics/genie_msgs_pb
+Author: Genie Robotics
+Author-email: support@genie.com
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.6
+Description-Content-Type: text/markdown
+Requires-Dist: protobuf>=3.0.0
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+Protocol buffer message definitions and generated Python code for Genie Robotics messages

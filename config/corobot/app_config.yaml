@@ -1,0 +1,23 @@
+# CoRobotApp 应用配置文件
+
+# HTTP Server 配置
+app:
+  host: "0.0.0.0"       # 监听地址
+  port: 8890            # 监听端口
+  web_root: ""     # Web GUI 静态文件目录
+
+# 默认启动模式
+# 可选值: "remote_env", "service_policy_task", "atomic_skills"
+default_mode: "remote_env"
+
+# RemoteEnv 模式配置路径
+remote_env:
+  config_path: "/home/agi/app/gdk/config/corobot/remote_env.yaml"
+
+# ServicePolicyTask 模式配置路径
+service_policy_task:
+  config_path: "/home/agi/app/gdk/config/corobot/service_policy_task.yaml"
+
+# AtomicSkills 模式配置路径
+atomic_skills:
+  config_path: "/home/agi/app/gdk/config/corobot/atomic_skills.yaml"

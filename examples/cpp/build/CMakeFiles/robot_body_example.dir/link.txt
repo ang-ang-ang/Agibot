@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/robot_body_example.dir/src/robot_body_example.cpp.o -o robot_body_example   -L/home/agi/app/gdk/build_dep/cpp/x86_64/lib  -Wl,-rpath,/home/agi/app/gdk/build_dep/cpp/x86_64/lib -lgdk_adapter 

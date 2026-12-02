@@ -1,0 +1,57 @@
+{
+    "cam0": {
+        "fps": "30",
+        "name": "head_stereo_right",
+        "publish": true
+    },
+    "cam3": {
+        "fps": "30",
+        "name": "head_stereo_left",
+        "publish": true
+    },
+    "cam4": {
+        "fps": "30",
+        "name": "hand_left_depth",
+        "publish": false
+    },
+    "cam5": {
+        "fps": "30",
+        "name": "hand_left_color",
+        "publish": true
+    },
+    "cam6": {
+        "fps": "30",
+        "name": "hand_right_depth",
+        "publish": false
+    },
+    "cam7": {
+        "fps": "30",
+        "name": "hand_right_color",
+        "publish": true
+    },
+    "cam10": {
+        "fps": "30",
+        "name": "head_right_fisheye",
+        "publish": false
+    },
+    "cam11": {
+        "fps": "30",
+        "name": "head_left_fisheye",
+        "publish": false
+    },
+    "cam12": {
+        "fps": "30",
+        "name": "head_back_fisheye",
+        "publish": false
+    },
+    "cam14": {
+        "fps": "30",
+        "name": "head_depth",
+        "publish": true
+    },
+    "cam15": {
+        "fps": "30",
+        "name": "head_color",
+        "publish": true
+    }
+}

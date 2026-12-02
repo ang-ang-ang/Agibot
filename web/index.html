@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoRobot 控制面板</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 CoRobot 控制面板</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span class="status-text" id="status-text">连接中...</span>
+                <button id="version-btn" class="version-btn" title="点击查看版本信息">ℹ️ 版本</button>
+            </div>
+        </header>
+
+        <!-- 版本信息模态框 -->
+        <div class="modal" id="version-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📋 版本信息</h2>
+                    <button class="modal-close" id="close-version-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="version-info-grid">
+                        <div class="version-item">
+                            <div class="version-label">CoRobot 版本</div>
+                            <div class="version-value" id="version-corobot">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Protocol 版本</div>
+                            <div class="version-value" id="version-protocol">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">GDK 版本</div>
+                            <div class="version-value" id="version-gdk">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Client-CPP 要求版本</div>
+                            <div class="version-value" id="version-client-cpp-required">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">构建时间</div>
+                            <div class="version-value" id="version-build-time">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Git Branch</div>
+                            <div class="version-value" id="version-git-branch">-</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">Git Commit</div>
+                            <div class="version-value" id="version-git-commit">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <!-- 模式切换 -->
+            <section class="card">
+                <h2>模式切换</h2>
+                <div class="mode-selector">
+                    <button class="mode-btn active" id="mode-service-policy-task" data-mode="service_policy_task">
+                        <div class="mode-icon">🎯</div>
+                        <div class="mode-name">Service Policy Task</div>
+                        <div class="mode-desc">RPC Client + 任务循环</div>
+                    </button>
+                    <button class="mode-btn" id="mode-remote-env" data-mode="remote_env">
+                        <div class="mode-icon">🌐</div>
+                        <div class="mode-name">Remote Env</div>
+                        <div class="mode-desc">RPC Server 模式</div>
+                    </button>
+                    <button class="mode-btn" id="mode-atomic-skills" data-mode="atomic_skills">
+                        <div class="mode-icon">⚡</div>
+                        <div class="mode-name">Atomic Skills</div>
+                        <div class="mode-desc">多原子技能节点</div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 控制按钮 -->
+            <section class="card">
+                <h2>系统控制</h2>
+                <div class="control-buttons">
+                    <button class="control-btn start-btn" id="start-btn">
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">启动</span>
+                    </button>
+                    <button class="control-btn reset-btn" id="reset-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">重置</span>
+                    </button>
+                    <button class="control-btn stop-btn" id="stop-btn">
+                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-text">停止</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 系统状态 -->
+            <section class="card">
+                <h2>系统状态</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="status-label">应用状态</div>
+                        <div class="status-value" id="app-status">-</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">当前模式</div>
+                        <div class="status-value" id="current-mode">-</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">实例状态</div>
+                        <div class="status-value" id="instance-running">-</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">配置文件</div>
+                        <div class="status-value config-path" id="current-config">-</div>
+                    </div>
+                </div>
+                <div class="last-error" id="last-error-container" style="display: none;">
+                    <div class="error-label">❌ 错误信息：</div>
+                    <div class="error-text" id="last-error">-</div>
+                </div>
+            </section>
+
+            <!-- 配置管理 -->
+            <section class="card">
+                <h2>
+                    配置管理
+                    <button id="toggle-config-btn" class="control-btn-small" style="float: right;">展开配置</button>
+                </h2>
+                <div id="config-panel" style="display: none;">
+                    <div class="config-notice" style="background: #d1ecf1; padding: 10px; margin-bottom: 15px; border-radius: 5px; border-left: 4px solid #0c5460;">
+                        💡 <strong>提示：</strong>您可以在任意模式下查看和修改所有模式的配置。<br>
+                        ⚠️ 配置修改后需要重新初始化对应模式的实例才能生效。可以点击"保存配置"后手动重启，或直接点击"保存并重新初始化"一键完成。
+                    </div>
+                    
+                    <!-- Remote Env 配置 -->
+                    <div id="remote-env-config">
+                        <h3>🌐 Remote Env 配置</h3>
+                        <div class="config-group">
+                            <h4>通信配置</h4>
+                            <div class="form-group">
+                                <label>监听地址:</label>
+                                <input type="text" id="remote-env-host" placeholder="0.0.0.0">
+                            </div>
+                            <div class="form-group">
+                                <label>监听端口:</label>
+                                <input type="number" id="remote-env-port" placeholder="8766">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Policy Task 配置 -->
+                    <div id="service-policy-task-config">
+                        <h3>🎯 Service Policy Task 配置</h3>
+                        <div class="config-group">
+                            <h4>Policy 服务</h4>
+                            <div class="form-group">
+                                <label>服务器地址:</label>
+                                <input type="text" id="policy-host" placeholder="127.0.0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>服务器端口:</label>
+                                <input type="number" id="policy-port" placeholder="8000">
+                            </div>
+                        </div>
+                        <div class="config-group">
+                            <h4>任务配置</h4>
+                            <div class="form-group">
+                                <label>任务提示词:</label>
+                                <input type="text" id="task-prompt" placeholder="任务描述">
+                            </div>
+                            <div class="form-group">
+                                <label>步进间隔 (秒):</label>
+                                <input type="number" id="task-step-interval" placeholder="1.0" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>最大步数 (0=无限):</label>
+                                <input type="number" id="task-max-steps" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Atomic Skills 配置 -->
+                    <div id="atomic-skills-config">
+                        <h3>⚡ Atomic Skills 配置</h3>
+                        <div class="config-group">
+                            <h4>
+                                <span>技能节点列表</span>
+                                <button id="add-skill-btn" class="control-btn-small" style="background: #28a745;">+ 添加技能</button>
+                            </h4>
+                            <div id="skills-list" class="skills-list">
+                                <!-- 技能节点将动态添加到这里 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 相机配置（所有模式共用） -->
+                    <div class="config-group">
+                        <h4>启用的相机流</h4>
+                        <div class="camera-checkboxes">
+                            <label><input type="checkbox" id="camera-head"> head (头部相机)</label>
+                            <label><input type="checkbox" id="camera-head-depth"> head_depth (头部深度)</label>
+                            <label><input type="checkbox" id="camera-hand-left"> hand_left (左手相机)</label>
+                            <label><input type="checkbox" id="camera-hand-right"> hand_right (右手相机)</label>
+                            <label><input type="checkbox" id="camera-hand-left-depth"> hand_left_depth (左手深度)</label>
+                            <label><input type="checkbox" id="camera-hand-right-depth"> hand_right_depth (右手深度)</label>
+                            <label><input type="checkbox" id="camera-head-left-fisheye"> head_left_fisheye (头部左鱼眼)</label>
+                            <label><input type="checkbox" id="camera-head-right-fisheye"> head_right_fisheye (头部右鱼眼)</label>
+                            <label><input type="checkbox" id="camera-head-stereo-right"> head_stereo_right (头部右立体)</label>
+                            <label><input type="checkbox" id="camera-head-stereo-left"> head_stereo_left (头部左立体)</label>
+                            <label><input type="checkbox" id="camera-head-back-fisheye"> head_back_fisheye (头部后鱼眼)</label>
+                            <label><input type="checkbox" id="camera-hand-left-upper-color"> hand_left_upper_color (左手上彩色)</label>
+                            <label><input type="checkbox" id="camera-hand-left-lower-color"> hand_left_lower_color (左手下彩色)</label>
+                            <label><input type="checkbox" id="camera-hand-right-upper-color"> hand_right_upper_color (右手上彩色)</label>
+                            <label><input type="checkbox" id="camera-hand-right-lower-color"> hand_right_lower_color (右手下彩色)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="config-actions">
+                        <button id="load-config-btn" class="control-btn-small">刷新配置</button>
+                        <button id="save-config-btn" class="control-btn-small" style="background: #28a745;">保存配置</button>
+                        <button id="save-and-reload-btn" class="control-btn-small" style="background: #007bff;">保存并重新初始化</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 相机图像显示 -->
+            <section class="card">
+                <h2>相机视图</h2>
+                <div class="camera-selector">
+                    <label for="camera-select">选择相机：</label>
+                    <select id="camera-select">
+                        <option value="">-- 选择相机 --</option>
+                        <option value="head">头部相机</option>
+                        <option value="hand_left">左手相机</option>
+                        <option value="hand_right">右手相机</option>
+                    </select>
+                    <button id="toggle-camera-btn" class="control-btn-small">显示相机</button>
+                </div>
+                <div class="camera-container" id="camera-container">
+                    <img id="camera-image" src="" alt="相机视图" style="display: none;">
+                    <div class="camera-placeholder">请选择相机并点击"显示相机"</div>
+                </div>
+                <div class="camera-info" id="camera-info" style="display: none;">
+                    <span>刷新间隔: <span id="camera-refresh-rate">-</span> ms</span>
+                    <span>最后更新: <span id="camera-last-update">-</span></span>
+                </div>
+            </section>
+
+            <!-- 底盘控制 -->
+            <section class="card">
+                <h2>🚗 底盘控制</h2>
+                <div class="chassis-control">
+                    <div class="control-buttons">
+                        <button class="control-btn chassis-enable-btn" id="chassis-enable-btn">
+                            <span class="btn-icon">🟢</span>
+                            <span class="btn-text">进入底盘模式</span>
+                        </button>
+                        <button class="control-btn chassis-disable-btn" id="chassis-disable-btn">
+                            <span class="btn-icon">🔴</span>
+                            <span class="btn-text">退出底盘模式</span>
+                        </button>
+                    </div>
+                    <div class="chassis-notice" style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+                        <strong>⚠️ 注意：</strong>
+                        <ul style="margin: 5px 0 0 20px; padding: 0;">
+                            <li>进入底盘模式前会自动取消底盘当前任务</li>
+                            <li>进入底盘模式后可以通过 env.executeAction 发送底盘控制指令</li>
+                            <li>退出底盘模式会取消所有底盘任务</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 日志显示 -->
+            <section class="card">
+                <h2>操作日志</h2>
+                <div class="log-container" id="log-container">
+                    <div class="log-entry log-info">系统已初始化</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>CoRobot Control Panel | 自动刷新: <span id="refresh-interval">1</span>s | <span id="footer-version">CoRobot v-.-.-</span></p>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

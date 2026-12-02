@@ -1,0 +1,3302 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="GDK (Genie Development Kit) 文档">
+      
+      
+        <meta name="author" content="Agibot Team">
+      
+      
+        <link rel="canonical" href="http://0.0.0.0:8849/contents/reference/Python/types/">
+      
+      
+        <link rel="prev" href="../common/">
+      
+      
+        <link rel="next" href="../tf/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>Types - GDK 开发手册</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gdk-python" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="GDK 开发手册" class="md-header__button md-logo" aria-label="GDK 开发手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GDK 开发手册
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://code.agibot.com/genie-edge-engineering/gdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="GDK 开发手册" class="md-nav__button md-logo" aria-label="GDK 开发手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GDK 开发手册
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://code.agibot.com/genie-edge-engineering/gdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    主页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速开始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速开始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    概览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quick-start/cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    C++
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quick-start/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quick-start/ros2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ROS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    基本概念
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            基本概念
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/hybrid_deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    混合部署
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TF坐标变换
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    如何使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            如何使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    部署
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/ptp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    时间同步
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    C++使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    python使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howto/ros2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ROS2使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    工具
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            工具
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/mc_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关节控制工具
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/camera_web_viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Web相机查看器
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    接口文档
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            接口文档
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Python
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../common/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Common
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Types
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Types
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      概述
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      枚举类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="枚举类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-gdkres" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. GDKRes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cameratype" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. CameraType
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lidartype" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. LidarType
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-imutype" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. ImuType
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-endeffectorcontrolgroup" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. EndEffectorControlGroup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-sensorextrinsictype" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. SensorExtrinsicType
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      基础数据类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="基础数据类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-vector3" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Vector3
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-quaternion" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Quaternion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-pose" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Pose
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-twist" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Twist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-wrench" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Wrench
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      传感器数据类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="传感器数据类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Image
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pointcloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. PointCloud
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-imudata" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. ImuData
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-cameraintrinsic" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. CameraIntrinsic
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      机器人控制数据类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="机器人控制数据类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-jointstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. JointState
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-jointcontrolreq" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. JointControlReq
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-endeffectorpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. EndEffectorPose
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      地图数据类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="地图数据类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-mapinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. MapInfo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-occupancygrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. OccupancyGrid
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      坐标变换数据类型
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="坐标变换数据类型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Transform
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-transformstamped" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. TransformStamped
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用注意事项
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      应用场景
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Robot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    IMU
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Camera
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lidar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lidar
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pnc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PNC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SLAM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interaction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    UltrasonicRadar
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../C%2B%2B/common/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    C++
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../ROS2/imu_node/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    ROS2
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    附录
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            附录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/joint_error_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关节错误码
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    开发
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            开发
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    开发指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gdk-python">GDK 数据类型文档（Python）<a class="headerlink" href="#gdk-python" title="Permanent link">&para;</a></h1>
+<h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>GDK（Genie Development Kit）提供了丰富的数据类型，用于处理机器人系统中的各种数据。通过Python接口，开发者可以方便地使用这些数据类型进行机器人控制、传感器数据处理、地图管理等功能。</p>
+<h2 id="_2">枚举类型<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-gdkres">1. GDKRes<a class="headerlink" href="#1-gdkres" title="Permanent link">&para;</a></h3>
+<p>GDK操作结果状态码。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kSuccess</code></td>
+<td style="text-align: left;">操作成功</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kInvalidInput</code></td>
+<td style="text-align: left;">输入参数无效</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kInvalidOutput</code></td>
+<td style="text-align: left;">输出参数无效</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRuntimeError</code></td>
+<td style="text-align: left;">运行时错误</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kUnknown</code></td>
+<td style="text-align: left;">未知错误</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">gdk_init</span><span class="p">()</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">GDKRes</span><span class="o">.</span><span class="n">kSuccess</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;GDK初始化成功&quot;</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GDK初始化失败，错误码: </span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-cameratype">2. CameraType<a class="headerlink" href="#2-cameratype" title="Permanent link">&para;</a></h3>
+<p>相机类型枚举。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kCameraUnknown</code></td>
+<td style="text-align: left;">未知相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadBackFisheye</code></td>
+<td style="text-align: left;">头部后鱼眼相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadLeftFisheye</code></td>
+<td style="text-align: left;">头部左鱼眼相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadRightFisheye</code></td>
+<td style="text-align: left;">头部右鱼眼相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadStereoLeft</code></td>
+<td style="text-align: left;">头部立体左相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadStereoRight</code></td>
+<td style="text-align: left;">头部立体右相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHandLeftColor</code></td>
+<td style="text-align: left;">左手相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHandRightColor</code></td>
+<td style="text-align: left;">右手相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadColor</code></td>
+<td style="text-align: left;">头部彩色相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadDepth</code></td>
+<td style="text-align: left;">头部深度相机</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">camera_type</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">CameraType</span><span class="o">.</span><span class="n">kHeadStereoLeft</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;相机类型: </span><span class="si">{</span><span class="n">camera_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="3-lidartype">3. LidarType<a class="headerlink" href="#3-lidartype" title="Permanent link">&para;</a></h3>
+<p>激光雷达类型枚举。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kLidarUnknown</code></td>
+<td style="text-align: left;">未知激光雷达</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLidarFront</code></td>
+<td style="text-align: left;">前激光雷达</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLidarBack</code></td>
+<td style="text-align: left;">后激光雷达</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">lidar_type</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">LidarType</span><span class="o">.</span><span class="n">kLidarFront</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;激光雷达类型: </span><span class="si">{</span><span class="n">lidar_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="4-imutype">4. ImuType<a class="headerlink" href="#4-imutype" title="Permanent link">&para;</a></h3>
+<p>IMU类型枚举。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kImuUnknown</code></td>
+<td style="text-align: left;">未知IMU</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kImuFront</code></td>
+<td style="text-align: left;">前IMU</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kImuBack</code></td>
+<td style="text-align: left;">后IMU</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kImuChassis</code></td>
+<td style="text-align: left;">底盘IMU</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">imu_type</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">ImuType</span><span class="o">.</span><span class="n">kImuChassis</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;IMU类型: </span><span class="si">{</span><span class="n">imu_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="5-endeffectorcontrolgroup">5. EndEffectorControlGroup<a class="headerlink" href="#5-endeffectorcontrolgroup" title="Permanent link">&para;</a></h3>
+<p>末端执行器控制组枚举。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kUnknown</code></td>
+<td style="text-align: left;">未知组</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftArm</code></td>
+<td style="text-align: left;">左臂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightArm</code></td>
+<td style="text-align: left;">右臂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kBothArms</code></td>
+<td style="text-align: left;">双臂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftArmWaistLift</code></td>
+<td style="text-align: left;">左臂+腰部+升降</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightArmWaistLift</code></td>
+<td style="text-align: left;">右臂+腰部+升降</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kBothArmsWaistLift</code></td>
+<td style="text-align: left;">双臂+腰部+升降</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftArmWaistPitch</code></td>
+<td style="text-align: left;">左臂+腰部俯仰</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightArmWaistPitch</code></td>
+<td style="text-align: left;">右臂+腰部俯仰</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kBothArmsWaistPitch</code></td>
+<td style="text-align: left;">双臂+腰部俯仰</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftArmWaist</code></td>
+<td style="text-align: left;">左臂+腰部</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightArmWaist</code></td>
+<td style="text-align: left;">右臂+腰部</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kBothArmsWaist</code></td>
+<td style="text-align: left;">双臂+腰部</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">control_group</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">EndEffectorControlGroup</span><span class="o">.</span><span class="n">kBothArms</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;控制组: </span><span class="si">{</span><span class="n">control_group</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="6-sensorextrinsictype">6. SensorExtrinsicType<a class="headerlink" href="#6-sensorextrinsictype" title="Permanent link">&para;</a></h3>
+<p>传感器外参类型枚举。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">枚举值</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>kUnknown</code></td>
+<td style="text-align: left;">未知类型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadLeftStereoToHeadRightStereo</code></td>
+<td style="text-align: left;">头部左立体相机到右立体相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftHandDepthToLeftHandColor</code></td>
+<td style="text-align: left;">左手深度相机到彩色相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightHandDepthToRightHandColor</code></td>
+<td style="text-align: left;">右手深度相机到彩色相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadDepthToHeadColor</code></td>
+<td style="text-align: left;">头部深度相机到彩色相机</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadLeftStereoToHeadLink3</code></td>
+<td style="text-align: left;">头部左立体相机到头部链接3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadRightStereoToHeadLink3</code></td>
+<td style="text-align: left;">头部右立体相机到头部链接3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadLeftFisheyeToHeadLink3</code></td>
+<td style="text-align: left;">头部左鱼眼相机到头部链接3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadRightFisheyeToHeadLink3</code></td>
+<td style="text-align: left;">头部右鱼眼相机到头部链接3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadBackFisheyeToHeadLink3</code></td>
+<td style="text-align: left;">头部后鱼眼相机到头部链接3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kChassisFrontLidarToBaseLink</code></td>
+<td style="text-align: left;">底盘前激光雷达到base_link</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kChassisBackLidarToBaseLink</code></td>
+<td style="text-align: left;">底盘后激光雷达到base_link</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kChassisBackLidarToChassisFrontLidar</code></td>
+<td style="text-align: left;">底盘后激光雷达到前激光雷达</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kChassisMid360ImuToChassisMid360Lidar</code></td>
+<td style="text-align: left;">底盘Mid360 IMU到激光雷达</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kChassisImuToBaseLink</code></td>
+<td style="text-align: left;">底盘IMU到base_link</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kLeftHandRGBDToArmLEndLink</code></td>
+<td style="text-align: left;">左手RGBD到左臂末端链接</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kRightHandRGBDToArmREndLink</code></td>
+<td style="text-align: left;">右手RGBD到右臂末端链接</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kHeadRGBDToHeadLink3</code></td>
+<td style="text-align: left;">头部RGBD到头部链接3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">sensor_type</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">SensorExtrinsicType</span><span class="o">.</span><span class="n">kHeadLeftStereoToHeadRightStereo</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;传感器外参类型: </span><span class="si">{</span><span class="n">sensor_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h2 id="_3">基础数据类型<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1-vector3">1. Vector3<a class="headerlink" href="#1-vector3" title="Permanent link">&para;</a></h3>
+<p>3D向量结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>x</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">X轴分量</td>
+<td style="text-align: left;">米</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>y</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">Y轴分量</td>
+<td style="text-align: left;">米</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>z</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">Z轴分量</td>
+<td style="text-align: left;">米</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">vector</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Vector3</span><span class="p">()</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">vector</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">vector</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">2.0</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">vector</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">3.0</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;向量: </span><span class="si">{</span><span class="n">vector</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-quaternion">2. Quaternion<a class="headerlink" href="#2-quaternion" title="Permanent link">&para;</a></h3>
+<p>四元数结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>x</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">四元数X分量</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>y</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">四元数Y分量</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>z</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">四元数Z分量</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>w</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">四元数W分量</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">quat</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Quaternion</span><span class="p">()</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">quat</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">quat</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">quat</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">quat</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;四元数: </span><span class="si">{</span><span class="n">quat</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="3-pose">3. Pose<a class="headerlink" href="#3-pose" title="Permanent link">&para;</a></h3>
+<p>位姿结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>position</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">位置</td>
+<td style="text-align: left;">米</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>orientation</code></td>
+<td style="text-align: left;"><code>Quaternion</code></td>
+<td style="text-align: left;">方向</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Pose</span><span class="p">()</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">2.0</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">3.0</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;位姿: </span><span class="si">{</span><span class="n">pose</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="4-twist">4. Twist<a class="headerlink" href="#4-twist" title="Permanent link">&para;</a></h3>
+<p>速度结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>linear</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">线速度</td>
+<td style="text-align: left;">米/秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>angular</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">角速度</td>
+<td style="text-align: left;">弧度/秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">twist</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Twist</span><span class="p">()</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">twist</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.5</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">twist</span><span class="o">.</span><span class="n">angular</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.1</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;速度: </span><span class="si">{</span><span class="n">twist</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="5-wrench">5. Wrench<a class="headerlink" href="#5-wrench" title="Permanent link">&para;</a></h3>
+<p>力/力矩结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>force</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">力</td>
+<td style="text-align: left;">牛顿</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>torque</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">力矩</td>
+<td style="text-align: left;">牛顿·米</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">wrench</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Wrench</span><span class="p">()</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">wrench</span><span class="o">.</span><span class="n">force</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">10.0</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">wrench</span><span class="o">.</span><span class="n">torque</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">5.0</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;力/力矩: </span><span class="si">{</span><span class="n">wrench</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h2 id="_4">传感器数据类型<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="1-image">1. Image<a class="headerlink" href="#1-image" title="Permanent link">&para;</a></h3>
+<p>图像数据结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>width</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">图像宽度</td>
+<td style="text-align: left;">像素</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>height</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">图像高度</td>
+<td style="text-align: left;">像素</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data</code></td>
+<td style="text-align: left;"><code>numpy.ndarray</code></td>
+<td style="text-align: left;">图像数据</td>
+<td style="text-align: left;">字节</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>encoding</code></td>
+<td style="text-align: left;"><code>Encoding</code></td>
+<td style="text-align: left;">编码格式</td>
+<td style="text-align: left;">枚举</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>color_format</code></td>
+<td style="text-align: left;"><code>ColorFormat</code></td>
+<td style="text-align: left;">颜色格式</td>
+<td style="text-align: left;">枚举</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bit_depth</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">位深度</td>
+<td style="text-align: left;">位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># 获取图像数据</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">camera</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Camera</span><span class="p">()</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="n">image</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">get_latest_image</span><span class="p">(</span><span class="n">agibot_gdk</span><span class="o">.</span><span class="n">CameraType</span><span class="o">.</span><span class="n">kHeadStereoLeft</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">if</span> <span class="n">image</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;图像尺寸: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;时间戳: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">timestamp_ns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;数据大小: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> 字节&quot;</span><span class="p">)</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;编码格式: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">encoding</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;颜色格式: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">color_format</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;位深度: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">bit_depth</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-pointcloud">2. PointCloud<a class="headerlink" href="#2-pointcloud" title="Permanent link">&para;</a></h3>
+<p>点云数据结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>width</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">点云宽度</td>
+<td style="text-align: left;">点</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>height</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">点云高度</td>
+<td style="text-align: left;">点</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fields</code></td>
+<td style="text-align: left;"><code>list[PointField]</code></td>
+<td style="text-align: left;">点云字段</td>
+<td style="text-align: left;">列表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>point_step</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">点步长</td>
+<td style="text-align: left;">字节</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>row_step</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">行步长</td>
+<td style="text-align: left;">字节</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_bigendian</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">是否大端序</td>
+<td style="text-align: left;">布尔</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_dense</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">是否稠密</td>
+<td style="text-align: left;">布尔</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data</code></td>
+<td style="text-align: left;"><code>numpy.ndarray</code></td>
+<td style="text-align: left;">点云数据</td>
+<td style="text-align: left;">字节</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># 获取点云数据</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">lidar</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Lidar</span><span class="p">()</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">pointcloud</span> <span class="o">=</span> <span class="n">lidar</span><span class="o">.</span><span class="n">get_latest_pointcloud</span><span class="p">(</span><span class="n">agibot_gdk</span><span class="o">.</span><span class="n">LidarType</span><span class="o">.</span><span class="n">kLidarFront</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">if</span> <span class="n">pointcloud</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;点云尺寸: </span><span class="si">{</span><span class="n">pointcloud</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">pointcloud</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;时间戳: </span><span class="si">{</span><span class="n">pointcloud</span><span class="o">.</span><span class="n">timestamp_ns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;数据大小: </span><span class="si">{</span><span class="n">pointcloud</span><span class="o">.</span><span class="n">data_size</span><span class="si">}</span><span class="s2"> 字节&quot;</span><span class="p">)</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;字段数量: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pointcloud</span><span class="o">.</span><span class="n">fields</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">pointcloud</span><span class="o">.</span><span class="n">fields</span><span class="p">:</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  字段: </span><span class="si">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, 偏移: </span><span class="si">{</span><span class="n">field</span><span class="o">.</span><span class="n">offset</span><span class="si">}</span><span class="s2">, 类型: </span><span class="si">{</span><span class="n">field</span><span class="o">.</span><span class="n">datatype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="3-imudata">3. ImuData<a class="headerlink" href="#3-imudata" title="Permanent link">&para;</a></h3>
+<p>IMU数据结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>angular_velocity</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">角速度</td>
+<td style="text-align: left;">弧度/秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>linear_acceleration</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">线加速度</td>
+<td style="text-align: left;">米/秒²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># 获取IMU数据</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">imu</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Imu</span><span class="p">()</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">imu_data</span> <span class="o">=</span> <span class="n">imu</span><span class="o">.</span><span class="n">get_latest_imu</span><span class="p">(</span><span class="n">agibot_gdk</span><span class="o">.</span><span class="n">ImuType</span><span class="o">.</span><span class="n">kImuChassis</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">if</span> <span class="n">imu_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;角速度: (</span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">angular_velocity</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">angular_velocity</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">angular_velocity</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;线加速度: (</span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">linear_acceleration</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">linear_acceleration</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">linear_acceleration</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;时间戳: </span><span class="si">{</span><span class="n">imu_data</span><span class="o">.</span><span class="n">timestamp_ns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="4-cameraintrinsic">4. CameraIntrinsic<a class="headerlink" href="#4-cameraintrinsic" title="Permanent link">&para;</a></h3>
+<p>相机内参结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>intrinsic</code></td>
+<td style="text-align: left;"><code>list[float]</code></td>
+<td style="text-align: left;">内参 [fx, fy, cx, cy]</td>
+<td style="text-align: left;">像素</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>distortion</code></td>
+<td style="text-align: left;"><code>list[float]</code></td>
+<td style="text-align: left;">畸变参数 [k1, k2, p1, p2, k3, k4, k5, k6]</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># 获取相机内参</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">camera</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Camera</span><span class="p">()</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">intrinsic</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">get_camera_intrinsic</span><span class="p">(</span><span class="n">agibot_gdk</span><span class="o">.</span><span class="n">CameraType</span><span class="o">.</span><span class="n">kHeadStereoLeft</span><span class="p">)</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;内参:&quot;</span><span class="p">)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  fx: </span><span class="si">{</span><span class="n">intrinsic</span><span class="o">.</span><span class="n">intrinsic</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  fy: </span><span class="si">{</span><span class="n">intrinsic</span><span class="o">.</span><span class="n">intrinsic</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  cx: </span><span class="si">{</span><span class="n">intrinsic</span><span class="o">.</span><span class="n">intrinsic</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  cy: </span><span class="si">{</span><span class="n">intrinsic</span><span class="o">.</span><span class="n">intrinsic</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;畸变参数:&quot;</span><span class="p">)</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">intrinsic</span><span class="o">.</span><span class="n">distortion</span><span class="p">):</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  k</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dist</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h2 id="_5">机器人控制数据类型<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="1-jointstate">1. JointState<a class="headerlink" href="#1-jointstate" title="Permanent link">&para;</a></h3>
+<p>关节状态结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">关节名称</td>
+<td style="text-align: left;">字符串</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mode</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">关节模式</td>
+<td style="text-align: left;">整数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>position</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">关节位置</td>
+<td style="text-align: left;">弧度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>velocity</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">关节速度</td>
+<td style="text-align: left;">弧度/秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>effort</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">关节力矩</td>
+<td style="text-align: left;">牛顿·米</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>motor_position</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">电机位置</td>
+<td style="text-align: left;">弧度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>motor_velocity</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">电机速度</td>
+<td style="text-align: left;">弧度/秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>motor_current</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">电机电流</td>
+<td style="text-align: left;">安培</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>error_code</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">错误码</td>
+<td style="text-align: left;">整数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># 获取关节状态</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">robot</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Robot</span><span class="p">()</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">joint_states</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_joint_states</span><span class="p">()</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;关节数量: </span><span class="si">{</span><span class="n">joint_states</span><span class="p">[</span><span class="s1">&#39;nums&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">joint_states</span><span class="p">[</span><span class="s1">&#39;states&#39;</span><span class="p">]:</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;关节: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  位置: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;position&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  速度: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;velocity&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  力矩: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;effort&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-jointcontrolreq">2. JointControlReq<a class="headerlink" href="#2-jointcontrolreq" title="Permanent link">&para;</a></h3>
+<p>关节控制请求结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>joint_names</code></td>
+<td style="text-align: left;"><code>list[str]</code></td>
+<td style="text-align: left;">关节名称列表</td>
+<td style="text-align: left;">字符串列表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>joint_positions</code></td>
+<td style="text-align: left;"><code>list[float]</code></td>
+<td style="text-align: left;">关节位置列表</td>
+<td style="text-align: left;">弧度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>joint_velocities</code></td>
+<td style="text-align: left;"><code>list[float]</code></td>
+<td style="text-align: left;">关节速度列表</td>
+<td style="text-align: left;">弧度/秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>life_time</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">生命周期</td>
+<td style="text-align: left;">秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>detail</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">详细信息</td>
+<td style="text-align: left;">字符串</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># 创建关节控制请求</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">joint_control_req</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">JointControlReq</span><span class="p">()</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">joint_control_req</span><span class="o">.</span><span class="n">joint_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;idx01_body_joint1&quot;</span><span class="p">,</span> <span class="s2">&quot;idx02_body_joint2&quot;</span><span class="p">]</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">joint_control_req</span><span class="o">.</span><span class="n">joint_positions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="n">joint_control_req</span><span class="o">.</span><span class="n">joint_velocities</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="n">joint_control_req</span><span class="o">.</span><span class="n">life_time</span> <span class="o">=</span> <span class="mf">5.0</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="c1"># 执行关节控制</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="n">robot</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Robot</span><span class="p">()</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="n">result</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">joint_control_request</span><span class="p">(</span><span class="n">joint_control_req</span><span class="p">)</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">GDKRes</span><span class="o">.</span><span class="n">kSuccess</span><span class="p">:</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;关节控制成功&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="3-endeffectorpose">3. EndEffectorPose<a class="headerlink" href="#3-endeffectorpose" title="Permanent link">&para;</a></h3>
+<p>末端执行器位姿控制结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>group</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">控制组</td>
+<td style="text-align: left;">整数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>left_end_effector_pose</code></td>
+<td style="text-align: left;"><code>Pose</code></td>
+<td style="text-align: left;">左末端执行器位姿</td>
+<td style="text-align: left;">位姿</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>right_end_effector_pose</code></td>
+<td style="text-align: left;"><code>Pose</code></td>
+<td style="text-align: left;">右末端执行器位姿</td>
+<td style="text-align: left;">位姿</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>life_time</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">生命周期</td>
+<td style="text-align: left;">秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：</p>
+<p>注意：end_effector_pose_control()需要对action进行插值处理才可正常响应，本示例仅说明EndEffectorPose的数据结构</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1"># 创建末端执行器位姿控制请求</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># 该请求需要结合当前末端执行器位姿进行插补，本示例仅作说明</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">end_pose</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">EndEffectorPose</span><span class="p">()</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">EndEffectorControlGroup</span><span class="o">.</span><span class="n">kBothArms</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.3</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.2</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.4</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">left_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.3</span>
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.3</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.2</span>
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">right_end_effector_pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="n">end_pose</span><span class="o">.</span><span class="n">life_time</span> <span class="o">=</span> <span class="mf">5.0</span>
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="c1"># 执行末端执行器位姿控制</span>
+</span><span id="__span-17-25"><a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a><span class="n">robot</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Robot</span><span class="p">()</span>
+</span><span id="__span-17-26"><a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-17-27"><a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a><span class="n">result</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">end_effector_pose_control</span><span class="p">(</span><span class="n">end_pose</span><span class="p">)</span>
+</span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a><span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">GDKRes</span><span class="o">.</span><span class="n">kSuccess</span><span class="p">:</span>
+</span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;末端执行器位姿控制成功&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="_6">地图数据类型<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="1-mapinfo">1. MapInfo<a class="headerlink" href="#1-mapinfo" title="Permanent link">&para;</a></h3>
+<p>地图信息结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">地图ID</td>
+<td style="text-align: left;">整数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">地图名称</td>
+<td style="text-align: left;">字符串</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">地图状态</td>
+<td style="text-align: left;">整数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>counter</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">地图计数器</td>
+<td style="text-align: left;">整数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gravity</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">重力向量</td>
+<td style="text-align: left;">米/秒²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cloud_map</code></td>
+<td style="text-align: left;"><code>PointCloud</code></td>
+<td style="text-align: left;">点云地图</td>
+<td style="text-align: left;">点云</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grid_map</code></td>
+<td style="text-align: left;"><code>OccupancyGrid</code></td>
+<td style="text-align: left;">栅格地图</td>
+<td style="text-align: left;">栅格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>walls</code></td>
+<td style="text-align: left;"><code>list[list[Point3d]]</code></td>
+<td style="text-align: left;">墙壁</td>
+<td style="text-align: left;">点列表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>infeasible_areas</code></td>
+<td style="text-align: left;"><code>list[list[Point3d]]</code></td>
+<td style="text-align: left;">不可行区域</td>
+<td style="text-align: left;">点列表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>guide_pts</code></td>
+<td style="text-align: left;"><code>list[GuidePtInfo]</code></td>
+<td style="text-align: left;">引导点</td>
+<td style="text-align: left;">引导点列表</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># 获取地图信息</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">map_manager</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Map</span><span class="p">()</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># 获取地图信息前，先完成建图</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">map_info</span> <span class="o">=</span> <span class="n">map_manager</span><span class="o">.</span><span class="n">get_map</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;获取地图信息失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;地图名称: </span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;地图ID: </span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;地图状态: </span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;重力向量: (</span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">gravity</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">gravity</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">map_info</span><span class="o">.</span><span class="n">gravity</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;墙壁数量: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">map_info</span><span class="o">.</span><span class="n">walls</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;不可行区域数量: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">map_info</span><span class="o">.</span><span class="n">infeasible_areas</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;引导点数量: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">map_info</span><span class="o">.</span><span class="n">guide_pts</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-occupancygrid">2. OccupancyGrid<a class="headerlink" href="#2-occupancygrid" title="Permanent link">&para;</a></h3>
+<p>占用栅格地图结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>width</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">地图宽度</td>
+<td style="text-align: left;">栅格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>height</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">地图高度</td>
+<td style="text-align: left;">栅格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>resolution</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">分辨率</td>
+<td style="text-align: left;">米/栅格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>origin</code></td>
+<td style="text-align: left;"><code>Pose</code></td>
+<td style="text-align: left;">原点位姿</td>
+<td style="text-align: left;">位姿</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data</code></td>
+<td style="text-align: left;"><code>list[int]</code></td>
+<td style="text-align: left;">栅格数据</td>
+<td style="text-align: left;">整数列表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c1"># 获取栅格地图</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">map_manager</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">Map</span><span class="p">()</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">map_info</span> <span class="o">=</span> <span class="n">map_manager</span><span class="o">.</span><span class="n">get_map</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="n">grid_map</span> <span class="o">=</span> <span class="n">map_info</span><span class="o">.</span><span class="n">grid_map</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;栅格地图尺寸: </span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;分辨率: </span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">resolution</span><span class="si">}</span><span class="s2"> 米/栅格&quot;</span><span class="p">)</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;原点位置: (</span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">grid_map</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;栅格数据大小: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grid_map</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h2 id="_7">坐标变换数据类型<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="1-transform">1. Transform<a class="headerlink" href="#1-transform" title="Permanent link">&para;</a></h3>
+<p>坐标变换结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>translation</code></td>
+<td style="text-align: left;"><code>Vector3</code></td>
+<td style="text-align: left;">平移向量</td>
+<td style="text-align: left;">米</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rotation</code></td>
+<td style="text-align: left;"><code>Quaternion</code></td>
+<td style="text-align: left;">旋转四元数</td>
+<td style="text-align: left;">无单位</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># 获取坐标变换</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">tf</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">TF</span><span class="p">()</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">transform</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">get_tf_from_base_link</span><span class="p">(</span><span class="s2">&quot;arm_l_end_link&quot;</span><span class="p">)</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;平移: (</span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;旋转: (</span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">rotation</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">rotation</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">rotation</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform</span><span class="o">.</span><span class="n">rotation</span><span class="o">.</span><span class="n">w</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h3 id="2-transformstamped">2. TransformStamped<a class="headerlink" href="#2-transformstamped" title="Permanent link">&para;</a></h3>
+<p>带时间戳的坐标变换结构。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">属性名</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>frame_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">父坐标系ID</td>
+<td style="text-align: left;">字符串</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>child_frame_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">子坐标系ID</td>
+<td style="text-align: left;">字符串</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>transform</code></td>
+<td style="text-align: left;"><code>Transform</code></td>
+<td style="text-align: left;">变换信息</td>
+<td style="text-align: left;">变换</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_ns</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">时间戳</td>
+<td style="text-align: left;">纳秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例</strong>：
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">agibot_gdk</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># 获取所有坐标变换</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">tf</span> <span class="o">=</span> <span class="n">agibot_gdk</span><span class="o">.</span><span class="n">TF</span><span class="p">()</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="n">transforms</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">get_all_tf_from_base_link</span><span class="p">()</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="k">for</span> <span class="n">transform_stamped</span> <span class="ow">in</span> <span class="n">transforms</span><span class="p">:</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;坐标系: </span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">frame_id</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">child_frame_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  平移: (</span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">z</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  时间戳: </span><span class="si">{</span><span class="n">transform_stamped</span><span class="o">.</span><span class="n">timestamp_ns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div></p>
+<h2 id="_8">使用注意事项<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>数据有效性</strong>：使用前请检查返回的数据是否为None</li>
+<li><strong>枚举值使用</strong>：使用枚举值而不是整数值，提高代码可读性</li>
+<li><strong>数组访问</strong>：使用Python列表语法访问数组元素</li>
+<li><strong>字符串编码</strong>：字符串使用UTF-8编码</li>
+</ol>
+<h2 id="_9">应用场景<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>机器人控制</strong>：使用关节状态和控制请求进行机器人运动控制</li>
+<li><strong>传感器数据处理</strong>：处理图像、点云、IMU等传感器数据</li>
+<li><strong>地图管理</strong>：使用地图信息进行导航和路径规划</li>
+<li><strong>坐标变换</strong>：处理不同坐标系之间的变换关系</li>
+<li><strong>状态监控</strong>：监控机器人各部件的工作状态</li>
+<li><strong>数据融合</strong>：融合多种传感器数据进行环境感知</li>
+<li><strong>路径规划</strong>：基于地图数据进行路径规划</li>
+<li><strong>视觉处理</strong>：使用相机内参进行图像校正和3D重建</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../common/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Common">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Common
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../tf/" class="md-footer__link md-footer__link--next" aria-label="Next: TF">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                TF
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://code.agibot.com/genie-edge-engineering/gdk" target="_blank" rel="noopener" title="code.agibot.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.indexes", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.action.view", "content.footnote.tooltips", "header.autohide", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.prune", "navigation.tracking", "search.suggest", "search.boost", "toc.follow", "toc.integrate"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

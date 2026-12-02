@@ -1,0 +1,114 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "c++_exmaple",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "camera_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-camera_example-Debug-94bb08165d2d2bf47a03.json",
+					"name" : "camera_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "imu_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-imu_example-Debug-859a3a3e420340bf007c.json",
+					"name" : "imu_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "lidar_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-lidar_example-Debug-40c7a02355fba94a7baa.json",
+					"name" : "lidar_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mc_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mc_example-Debug-a346edbec97dec4719fb.json",
+					"name" : "mc_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pnc_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pnc_example-Debug-40f39a6f2b0046d10b66.json",
+					"name" : "pnc_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "robot_body_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-robot_body_example-Debug-00405f6375e12fd0c9d1.json",
+					"name" : "robot_body_example",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "slam_example::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-slam_example-Debug-0100f35592403a3e92ce.json",
+					"name" : "slam_example",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+		"source" : "/home/sir/.cache/agibot/app/gdk/examples/cpp"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

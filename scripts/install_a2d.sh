@@ -1,0 +1,1 @@
+bash /home/agi/app/gdk/scripts/prepare_server.sh

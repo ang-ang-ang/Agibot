@@ -1,0 +1,27 @@
+# CoRobot RemoteEnv 模式配置
+
+# WebSocket RPC Server 配置
+communication:
+  host: "0.0.0.0"        # 监听地址
+  port: 8891             # 监听端口
+
+# 数据流配置
+enabled_streams:
+  camera:
+    # 01与02共有相机
+    head: true
+    head_depth: false
+    hand_left: true
+    hand_right: true
+    hand_left_depth: false
+    hand_right_depth: false
+    head_left_fisheye: false
+    head_right_fisheye: false
+    # 02独有相机
+    head_stereo_right: false
+    head_stereo_left: false
+    head_back_fisheye: false
+    hand_left_upper_color: false
+    hand_left_lower_color: false
+    hand_right_upper_color: false
+    hand_right_lower_color: false

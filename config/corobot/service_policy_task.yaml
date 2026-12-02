@@ -1,0 +1,33 @@
+# CoRobot ServicePolicyTask 模式配置
+
+# Policy RPC Server 配置
+policy:
+  host: "127.0.0.1"      # Policy 服务器地址
+  port: 8000             # Policy 服务器端口
+
+# Task 配置
+task:
+  prompt: ""             # 任务提示词
+  step_interval: 1.0     # 步进间隔（秒）
+  max_steps: 0           # 最大步数（0 表示无限）
+
+# 数据流配置
+enabled_streams:
+  camera:
+    # 01与02共有相机
+    head: true
+    head_depth: false
+    hand_left: true
+    hand_right: true
+    hand_left_depth: false
+    hand_right_depth: false
+    head_left_fisheye: false
+    head_right_fisheye: false
+    # 02独有相机
+    head_stereo_right: false
+    head_stereo_left: false
+    head_back_fisheye: false
+    hand_left_upper_color: false
+    hand_left_lower_color: false
+    hand_right_upper_color: false
+    hand_right_lower_color: false

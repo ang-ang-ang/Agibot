@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/lidar_example.dir/src/lidar_example.cpp.o -o lidar_example   -L/home/agi/app/gdk/build_dep/cpp/x86_64/lib  -Wl,-rpath,/home/agi/app/gdk/build_dep/cpp/x86_64/lib -lgdk_adapter 

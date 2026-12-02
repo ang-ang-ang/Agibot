@@ -1,0 +1,87 @@
+# 机器人诊断配置文件
+# 定义各种检查组的配置
+
+groups:
+  hardware:
+    description: "硬件检查 - 检查机器人硬件组件的状态"
+    checks:
+      - disk_usage
+      - whole_body_status
+      - net_speed
+
+  software:
+    description: "软件检查 - 检查软件服务和系统状态"
+    checks:
+      - services
+      - network_bandwidth
+      - cpu_usage
+      - camera_interface
+
+  environment:
+    description: "环境检查 - 检查系统环境配置"
+    checks:
+      - mount_points
+      - ip_address
+
+  a2d:
+    description: "本体检查 - 检查本体常见错误项"
+    checks:
+      - disk_usage
+      - whole_body_status
+      - services
+      - network_bandwidth
+      - cpu_usage
+      - camera_interface
+      - mount_points
+      - ip_address
+
+# 默认启用的检查项
+enabled:
+  disk_usage: true  
+  whole_body_status: false  
+  net_speed: true
+  services: true
+  pack_logs: false
+  network_bandwidth: true
+  cpu_usage: true
+  camera_interface: false  # 需要相机SDK支持
+  mount_points: true
+  ros_env_vars: true
+  ip_address: true
+
+# 检查参数配置
+parameters:
+  disk_threshold_percent: 95.0
+  network_speed_threshold_mbps: 1000
+  cpu_usage_threshold_percent: 80.0
+  disk_usage_threshold_percent: 95.0
+  
+  # 服务列表
+  required_services:
+    - genie_app
+  
+  # 挂载点列表
+  required_mount_points:
+    - "/"
+    - "/data"
+  
+  # 目标IP地址
+  target_ip: "10.42.1.101"
+  
+  # ROS环境变量期望值
+  ros_env_vars:
+    ROS_VERSION: "2"
+    ROS_PYTHON_VERSION: "3"
+    ROS_LOCALHOST_ONLY: "1"
+    ROS_DISTRO: "humble"
+    RMW_IMPLEMENTATION: "rmw_fastrtps_cpp"
+  
+  # 日志目录配置
+  log_directories:
+    logs: "/data/logs"
+    parameters: "/data/parameters"
+  
+  # 网络配置
+  network:
+    target_interface_pattern: "10.42.1.*"
+    max_bandwidth_gbps: 1.0

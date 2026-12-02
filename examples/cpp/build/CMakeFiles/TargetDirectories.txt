@@ -1,0 +1,9 @@
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/mc_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/pnc_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/camera_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/imu_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/lidar_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/robot_body_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/slam_example.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/edit_cache.dir
+/home/sir/.cache/agibot/app/gdk/examples/cpp/build/CMakeFiles/rebuild_cache.dir

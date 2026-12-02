@@ -1,0 +1,2614 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="GDK (Genie Development Kit) 文档">
+      
+      
+        <meta name="author" content="Agibot Team">
+      
+      
+        <link rel="canonical" href="http://0.0.0.0:8849/contents/appendices/joint_error_code/">
+      
+      
+        <link rel="prev" href="../../reference/ROS2/control_node/">
+      
+      
+        <link rel="next" href="../../development/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>关节错误码 - GDK 开发手册</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="GDK 开发手册" class="md-header__button md-logo" aria-label="GDK 开发手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GDK 开发手册
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              关节错误码
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://code.agibot.com/genie-edge-engineering/gdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="GDK 开发手册" class="md-nav__button md-logo" aria-label="GDK 开发手册" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GDK 开发手册
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://code.agibot.com/genie-edge-engineering/gdk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    主页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速开始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速开始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    概览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quick-start/cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    C++
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quick-start/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quick-start/ros2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ROS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    基本概念
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            基本概念
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/hybrid_deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    混合部署
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TF坐标变换
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    如何使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            如何使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    部署
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/ptp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    时间同步
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    C++使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    python使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../howto/ros2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ROS2使用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    工具
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            工具
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/mc_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关节控制工具
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/camera_web_viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Web相机查看器
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    接口文档
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            接口文档
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../reference/Python/common/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Python
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../reference/C%2B%2B/common/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    C++
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../reference/ROS2/imu_node/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    ROS2
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    附录
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            附录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    关节错误码
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    关节错误码
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      头部和腰部关节错误码
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="头部和腰部关节错误码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      适用关节
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      错误码列表
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      手臂关节错误码
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="手臂关节错误码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      适用关节
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      错误码列表
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    开发
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            开发
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    开发指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">关节错误码<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">头部和腰部关节错误码<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">适用关节<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>以下错误码适用于所有头部和腰部关节：</p>
+<ul>
+<li><code>idx01_body_joint1</code></li>
+<li><code>idx02_body_joint2</code></li>
+<li><code>idx03_body_joint3</code></li>
+<li><code>idx04_body_joint4</code></li>
+<li><code>idx05_body_joint5</code></li>
+<li><code>idx11_head_joint1</code></li>
+<li><code>idx12_head_joint2</code></li>
+<li><code>idx13_head_joint3</code></li>
+</ul>
+<h3 id="_4">错误码列表<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>故障码（十六进制）</th>
+<th>故障码（十进制）</th>
+<th>含义</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00000001</code></td>
+<td>1</td>
+<td>FOC错误</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000002</code></td>
+<td>2</td>
+<td>过压</td>
+<td>母线电压超过设置阈值</td>
+</tr>
+<tr>
+<td><code>0x00000004</code></td>
+<td>4</td>
+<td>欠压</td>
+<td>母线电压超过设置阈值</td>
+</tr>
+<tr>
+<td><code>0x00000008</code></td>
+<td>8</td>
+<td>过温</td>
+<td>温度传感器读取线圈温度&gt;110°</td>
+</tr>
+<tr>
+<td><code>0x00000010</code></td>
+<td>16</td>
+<td>启动失败</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000020</code></td>
+<td>32</td>
+<td>编码器错误</td>
+<td>绝对值编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0x00000040</code></td>
+<td>64</td>
+<td>过流/过载</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000080</code></td>
+<td>128</td>
+<td>软件错误</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000100</code></td>
+<td>256</td>
+<td>温度传感器错误</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000200</code></td>
+<td>512</td>
+<td>位置超限错误</td>
+<td>电机当前角度超过设置的正负限位</td>
+</tr>
+<tr>
+<td><code>0x00000400</code></td>
+<td>1024</td>
+<td>关节ID非法</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00000800</code></td>
+<td>2048</td>
+<td>位置跟踪错误</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00001000</code></td>
+<td>4096</td>
+<td>电流检测错误</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00002000</code></td>
+<td>8192</td>
+<td>抱闸打开失败</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00004000</code></td>
+<td>16384</td>
+<td>位置指令阶跃警告</td>
+<td>上一次目标指令和当前目标指令超过100cnt</td>
+</tr>
+<tr>
+<td><code>0x00008000</code></td>
+<td>32768</td>
+<td>多圈关节丢圈数</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x0000F000</code></td>
+<td>61440</td>
+<td>通信丢帧</td>
+<td>1、从站执行器CANFD信号发送超时5次<br>2、硬件错误中断超过5次</td>
+</tr>
+<tr>
+<td><code>0x00010000</code></td>
+<td>65536</td>
+<td>堵转</td>
+<td>1、实际速度小于20RPM<br>2、实际电流维持在设置峰值电流2S</td>
+</tr>
+<tr>
+<td><code>0x00020000</code></td>
+<td>131072</td>
+<td>超速</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00040000</code></td>
+<td>262144</td>
+<td>主机丢失(心跳掉线)</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>0x00080000</code></td>
+<td>524288</td>
+<td>速度误差过大</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">手臂关节错误码<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="_6">适用关节<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>以下错误码适用于所有手臂关节：</p>
+<ul>
+<li><code>idx21_arm_l_joint1</code></li>
+<li><code>idx22_arm_l_joint2</code></li>
+<li><code>idx23_arm_l_joint3</code></li>
+<li><code>idx24_arm_l_joint4</code></li>
+<li><code>idx25_arm_l_joint5</code></li>
+<li><code>idx26_arm_l_joint6</code></li>
+<li><code>idx27_arm_l_joint7</code></li>
+<li><code>idx61_arm_r_joint1</code></li>
+<li><code>idx62_arm_r_joint2</code></li>
+<li><code>idx63_arm_r_joint3</code></li>
+<li><code>idx64_arm_r_joint4</code></li>
+<li><code>idx65_arm_r_joint5</code></li>
+<li><code>idx66_arm_r_joint6</code></li>
+<li><code>idx67_arm_r_joint7</code></li>
+</ul>
+<h3 id="_7">错误码列表<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>故障码（十六进制）</th>
+<th>故障码（十进制）</th>
+<th>含义</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x2250</code></td>
+<td>8784</td>
+<td>驱动器短路</td>
+<td>1.驱动器UVW输出线缆发生短路或对地短路<br>2.电机UVW发生短路或对地短路<br>3.驱动器内部发生短路或对地短路<br>4.驱动器受干扰导致误报此故障</td>
+</tr>
+<tr>
+<td><code>0x2310</code></td>
+<td>8976</td>
+<td>U相输出电流过大</td>
+<td>1.电流环调节器参数设置不合理,导致电流控制振荡<br>2.电机参数设置错误<br>3.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0x2311</code></td>
+<td>8977</td>
+<td>V相输出电流过大</td>
+<td>1.电流环调节器参数设置不合理,导致电流控制振荡<br>2.电机参数设置错误<br>3.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0x2312</code></td>
+<td>8978</td>
+<td>W相输出电流过大</td>
+<td>1.电流环调节器参数设置不合理,导致电流控制振荡<br>2.电机参数设置错误<br>3.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0x2320</code></td>
+<td>8992</td>
+<td>驱动器硬件过流</td>
+<td>1.电机负载过大或电机加速度、减速度设置过大,加减速时间设置过小<br>2.磁极相位角设置值有偏差，同时不满足磁极定位错误检出条件<br>3.编码器反馈有异常跳变<br>4.电流环调节器参数设置不合理，导致电流控制振荡<br>5.电机参数设置错误(线电阻、线电感、反电动势和转子惯量等)<br>6.驱动器内部电流检测电路异常，或驱动器抱闸电路损坏,无24V输出<br>7.电机抱闸损坏<br>8.转矩偏移值或静态平衡补偿值设置不合理</td>
+</tr>
+<tr>
+<td><code>0x2330</code></td>
+<td>9008</td>
+<td>驱动器输出对地短路</td>
+<td>1.驱动器UVW输出线缆发生对地短路<br>2.电机UVW发生对地短路<br>3.驱动器内部发生短路或对地短路</td>
+</tr>
+<tr>
+<td><code>0x3130</code></td>
+<td>12592</td>
+<td>主电源输入异常</td>
+<td>1.驱动器动力输入电源接线不良<br>2.驱动器功率回路设定选择为三相输入,但实际动力电源输入为单相<br>3.前端使用电子变压器,电子变压器谐波异常</td>
+</tr>
+<tr>
+<td><code>0x3210</code></td>
+<td>12816</td>
+<td>直流母线过压</td>
+<td>1.驱动器动力输入电源电压过大<br>2.电机快速停止时的能耗制动能量过大<br>3.能耗制动电阻未接或接线错误<br>4.能耗制动电阻阻值过大<br>5.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0x3220</code></td>
+<td>12832</td>
+<td>直流母线欠压</td>
+<td>1.驱动器动力输入电源电压过低<br>2.驱动器内部电压采样电路异常<br>3.驱动器功率回路设置错误,220V供电设置为380V供电<br>4.驱动器动力输入电源线断开</td>
+</tr>
+<tr>
+<td><code>0x4210</code></td>
+<td>16912</td>
+<td>功率模块过热</td>
+<td>1.电机负载过大<br>2.驱动器内部温度采样电路异常<br>3.驱动器运行环境温度超出了允许工作范围</td>
+</tr>
+<tr>
+<td><code>0x6010</code></td>
+<td>24592</td>
+<td>CPU1看门狗溢出</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0x6011</code></td>
+<td>24593</td>
+<td>CPU2看门狗溢出</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0x7112</code></td>
+<td>28946</td>
+<td>能耗制动电阻过载</td>
+<td>1.电机频繁进行快速停止操作导致能耗制动能量过大<br>2.能耗制动电阻功率设置与实际电阻不一致</td>
+</tr>
+<tr>
+<td><code>0x8311</code></td>
+<td>33553</td>
+<td>电机持续过载</td>
+<td>1.电机负载过大<br>2.电机加减速时间设置过小<br>3.电机参数设置错误<br>4.抱闸释放动作异常<br>5.电机选型错误,功率过小(比如大功率驱动器,带载小功率电机长时间满载高速运行)<br>6.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0x8611</code></td>
+<td>34321</td>
+<td>位置跟随误差过大</td>
+<td>1.电机负载过大<br>2.控制参数不合适<br>3.抱闸释放动作异常<br>4.位置跟随误差过大判定阈值或判定时间设施过小</td>
+</tr>
+<tr>
+<td><code>0x8612</code></td>
+<td>34322</td>
+<td>正向软限位</td>
+<td>位置反馈值超过（正向软限位值+定位完成阈值）</td>
+</tr>
+<tr>
+<td><code>0x8613</code></td>
+<td>34323</td>
+<td>负向软限位</td>
+<td>位置反馈值超过（负向软限位值-定位完成阈值）</td>
+</tr>
+<tr>
+<td><code>0x8800</code></td>
+<td>34816</td>
+<td>第一编码器数据溢出</td>
+<td>位置模式下，未使能无限位置控制时，编码器多圈值超出了实际编码器的多圈位数。</td>
+</tr>
+<tr>
+<td><code>0x8801</code></td>
+<td>34817</td>
+<td>第二编码器数据溢出</td>
+<td>位置模式下，未使能无限位置控制时，编码器多圈值超出了实际编码器的多圈位数。</td>
+</tr>
+<tr>
+<td><code>0xFF00</code></td>
+<td>65280</td>
+<td>CPU1工作异常</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF01</code></td>
+<td>65281</td>
+<td>CPU2工作异常</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF02</code></td>
+<td>65282</td>
+<td>CPU1内存异常</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF03</code></td>
+<td>65283</td>
+<td>CPU2内存异常</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF04</code></td>
+<td>65284</td>
+<td>CPU内存冲突</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF05</code></td>
+<td>65285</td>
+<td>磁极定位错误</td>
+<td>1.电机磁极相位角设定值与检测值不一致<br>2.磁极定位故障检测灵敏度设置过小<br>3.静态平衡力矩补偿值设置与实际负载不一致。<br>4.电机接线错误导致磁极相位角发生改变。<br>5.电机异常导致磁极相位角发生改变。<br>6.重力负载导致伺服使能瞬间电机发生转动，速度超过磁极定位故障检测灵敏度设置阈值</td>
+</tr>
+<tr>
+<td><code>0xFF06</code></td>
+<td>65286</td>
+<td>第一编码器数据异常</td>
+<td>1.编码器本身数据发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF07</code></td>
+<td>65287</td>
+<td>第一编码器通信异常</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF08</code></td>
+<td>65288</td>
+<td>第一编码器通信超时</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF09</code></td>
+<td>65289</td>
+<td>第一编码器内部异常1</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF10</code></td>
+<td>65296</td>
+<td>第二编码器数据异常</td>
+<td>1.编码器本身数据发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF11</code></td>
+<td>65297</td>
+<td>第二编码器通信异常</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF12</code></td>
+<td>65298</td>
+<td>第二编码器通信超时</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF13</code></td>
+<td>65299</td>
+<td>第二编码器内部异常1</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF14</code></td>
+<td>65300</td>
+<td>控制编码器超速</td>
+<td>1 编码器位置反馈值在一个位置采样周期内的变化量过大，超过电机最高转速的1.3倍。<br>2 编码器异常<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF15</code></td>
+<td>65301</td>
+<td>驱动器持续过载</td>
+<td>1.电机负载过大或加减速时间设置过小<br>2.实际机械负载过大或存在卡死现象<br>3.电机抱闸未释放<br>4.电机或电机抱闸异常<br>5.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF16</code></td>
+<td>65302</td>
+<td>驱动器瞬时过载</td>
+<td>1.电机瞬时负载过大<br>2.驱动器内部温度采样电路异常<br>3.驱动器运行环境温度超出了允许工作范围<br>4.由于噪音干扰导致功率模块温度采样异常</td>
+</tr>
+<tr>
+<td><code>0xFF17</code></td>
+<td>65303</td>
+<td>驱动器输出缺相</td>
+<td>1.驱动器U,V,W输出存在断线或接线不良等现象<br>2.电机阻抗过大<br>3.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF18</code></td>
+<td>65304</td>
+<td>电机失速</td>
+<td>1.驱动器调节器参数设置不合理导致速度跟踪超调过大<br>2.由于电磁噪音干扰导致编码器数据异常变化<br>3.由于编码器损坏导致编码器数据异常变化<br>4.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF19</code></td>
+<td>65305</td>
+<td>协处理器通讯异常</td>
+<td>1.编码器线缆线序错误或接触不良<br>2.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF20</code></td>
+<td>65312</td>
+<td>编码器AB信号变化异常</td>
+<td>1.编码器线缆线序错误或接触不良<br>2.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF21</code></td>
+<td>65313</td>
+<td>电流跟随误差过大</td>
+<td>1.驱动器调节器参数设置不合理导致速度跟踪超调过大<br>2.由于电磁噪音干扰导致编码器数据异常变化<br>3.由于电机损坏而导致电流反馈异常变化<br>4.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF22</code></td>
+<td>65314</td>
+<td>位置目标值异常</td>
+<td>1.CSP模式下，伺服使能瞬间，位置目标值和位置实际值之差超过位置跟随误差过大设定阈值<br>2.CSP模式下，电机运行过程中，目标轨迹加速度超过参数 最大加速度设定阈值，且位置目标值和位置实际值之差超过位置跟随误差过大设定阈值</td>
+</tr>
+<tr>
+<td><code>0xFF23</code></td>
+<td>65315</td>
+<td>第一编码器上电数据溢出</td>
+<td>驱动器上电时反馈位置值超出了编码器允许的最大范围</td>
+</tr>
+<tr>
+<td><code>0xFF24</code></td>
+<td>65316</td>
+<td>位置目标值溢出</td>
+<td>位置模式下，当禁止无限位置控制时，位置目标值超出了允许的最大范围</td>
+</tr>
+<tr>
+<td><code>0xFF25</code></td>
+<td>65317</td>
+<td>电机抱闸异常</td>
+<td>1.电机抱闸本身发生异常，不能正常制动。<br>2.电机在高速运行时突然伺服OFF，制动时间过长。<br>3.电机抱闸制动时间设置值小于抱闸实际制动动作时间。<br>4.转子定位故障检测灵敏度设置过小</td>
+</tr>
+<tr>
+<td><code>0xFF26</code></td>
+<td>65318</td>
+<td>控制电源欠压</td>
+<td>1.24V控制电源异常<br>2.24V控制电源接线错误,或接触不良<br>3.24V控制电源负载过大<br>4.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF27</code></td>
+<td>65319</td>
+<td>STO1触发</td>
+<td>STO1触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xFF28</code></td>
+<td>65320</td>
+<td>STO2触发</td>
+<td>STO2触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xFF29</code></td>
+<td>65321</td>
+<td>正向硬限位开关触发</td>
+<td>单方向运行至机械限位，导致硬件限位触发</td>
+</tr>
+<tr>
+<td><code>0xFF30</code></td>
+<td>65328</td>
+<td>负向硬限位开关触发</td>
+<td>单方向运行至机械限位，导致硬件限位触发</td>
+</tr>
+<tr>
+<td><code>0xFF31</code></td>
+<td>65329</td>
+<td>电机超速</td>
+<td>1 电机实际速度反馈值超出电机最高转速的1.1倍。<br>2 编码器异常</td>
+</tr>
+<tr>
+<td><code>0xFF32</code></td>
+<td>65330</td>
+<td>急停输入开关触发</td>
+<td>急停输入开关触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xFF33</code></td>
+<td>65331</td>
+<td>转矩监测饱和故障</td>
+<td>1.电机负载过大，超过了转矩监测告警阈值<br>2.转矩饱和监测阈值设置过小</td>
+</tr>
+<tr>
+<td><code>0xFF34</code></td>
+<td>65332</td>
+<td>速度跟随误差过大</td>
+<td>1.电机负载过大<br>2.控制参数不合适<br>3.抱闸释放动作异常<br>4.速度跟随误差过大判定阈值或判定时间设置过小</td>
+</tr>
+<tr>
+<td><code>0xFF35</code></td>
+<td>65333</td>
+<td>全闭环位置偏差过大</td>
+<td>1.电机负载过大<br>2.控制参数不合适<br>3.抱闸释放动作异常<br>4.全闭环位置跟随误差过大判定阈值设置过小</td>
+</tr>
+<tr>
+<td><code>0xFF36</code></td>
+<td>65334</td>
+<td>寻原点失败</td>
+<td>1.寻原点参数设置不合理<br>2.寻原点启动时,电机已处于限位开关触发状态<br>3.寻原点过程中切换至非HM 模式</td>
+</tr>
+<tr>
+<td><code>0xFF37</code></td>
+<td>65335</td>
+<td>EtherCAT过程数据错误</td>
+<td>PDO设定值超出了对象允许范围</td>
+</tr>
+<tr>
+<td><code>0xFF38</code></td>
+<td>65336</td>
+<td>EtherCAT总线指令非法</td>
+<td>EtherCAT 通讯状态机与控制字时序配合错误</td>
+</tr>
+<tr>
+<td><code>0xFF39</code></td>
+<td>65337</td>
+<td>EtherCAT通讯周期错误</td>
+<td>1.EtherCAT 通讯周期小于伺服控制周期<br>2.EtherCAT通讯周期设置不是250us的2的整数次幂</td>
+</tr>
+<tr>
+<td><code>0xFF40</code></td>
+<td>65344</td>
+<td>位置规划运行错误</td>
+<td>1.EtherCAT控制权下，运行PP模式时，位置目标值缓存超限<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF41</code></td>
+<td>65345</td>
+<td>EtherCAT非法同步模式</td>
+<td>1.EtherCAT通信DC模式配置错误<br>2.EtherCAT通信未激活DC模式</td>
+</tr>
+<tr>
+<td><code>0xFF42</code></td>
+<td>65346</td>
+<td>位置目标值超出设定范围</td>
+<td>模数无限位置控制模式或者禁止无限位置控制模式时，位置目标值超出了允许设定范围</td>
+</tr>
+<tr>
+<td><code>0xFF43</code></td>
+<td>65347</td>
+<td>整流模块过热</td>
+<td>1.驱动器内部温度采样电路异常<br>2.驱动器运行环境温度超出了允许工作范围</td>
+</tr>
+<tr>
+<td><code>0xFF44</code></td>
+<td>65348</td>
+<td>散热器过热</td>
+<td>1.驱动器内部温度采样电路异常<br>2.驱动器运行环境温度超出了允许工作范围</td>
+</tr>
+<tr>
+<td><code>0xFF45</code></td>
+<td>65349</td>
+<td>电机U相瞬时过载</td>
+<td>1.电机负载过大<br>2.电机加减速时间设置过小<br>3.电机参数设置错误<br>4.抱闸释放动作异常<br>5.电机选型错误,功率过小(比如大功率驱动器,带载小功率电机长时间满载高速运行)<br>6.驱动器内部电流采样电路异常<br>7.电机快速过载保护阈值和保护时间设置偏小</td>
+</tr>
+<tr>
+<td><code>0xFF46</code></td>
+<td>65350</td>
+<td>电机V相瞬时过载</td>
+<td>1.电机负载过大<br>2.电机加减速时间设置过小<br>3.电机参数设置错误<br>4.抱闸释放动作异常<br>5.电机选型错误,功率过小(比如大功率驱动器,带载小功率电机长时间满载高速运行)<br>6.驱动器内部电流采样电路异常<br>7.电机快速过载保护阈值和保护时间设置偏小</td>
+</tr>
+<tr>
+<td><code>0xFF47</code></td>
+<td>65351</td>
+<td>电机W相瞬时过载</td>
+<td>1.电机负载过大<br>2.电机加减速时间设置过小<br>3.电机参数设置错误<br>4.抱闸释放动作异常<br>5.电机选型错误,功率过小(比如大功率驱动器,带载小功率电机长时间满载高速运行)<br>6.驱动器内部电流采样电路异常<br>7.电机快速过载保护阈值和保护时间设置偏小</td>
+</tr>
+<tr>
+<td><code>0xFF48</code></td>
+<td>65352</td>
+<td>动态制动过载</td>
+<td>电机运行时，相邻2次动态制动停机间隔时间过短</td>
+</tr>
+<tr>
+<td><code>0xFF49</code></td>
+<td>65353</td>
+<td>驱动器内部异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF50</code></td>
+<td>65360</td>
+<td>限位开关异常</td>
+<td>限位开关触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xFF51</code></td>
+<td>65361</td>
+<td>EtherCAT总线通讯异常</td>
+<td>1.EtherCAT 通讯受到干扰<br>2.EtherCAT 网线断开或接触不良<br>3.上位机实时性不够<br>4.上位机 EtherCAT 主站底层 DC 同步机制与驱动器需求不匹配<br>5.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF52</code></td>
+<td>65362</td>
+<td>接口编码器分辨率变更</td>
+<td>更改了接口编码器分辨率</td>
+</tr>
+<tr>
+<td><code>0xFF53</code></td>
+<td>65363</td>
+<td>第一编码器过热</td>
+<td>1.编码器实际温度过高<br>2.编码器异常</td>
+</tr>
+<tr>
+<td><code>0xFF54</code></td>
+<td>65364</td>
+<td>第一编码器电池欠电压故障</td>
+<td>1.编码器电池电压过低<br>2.编码器电池接线接触不良</td>
+</tr>
+<tr>
+<td><code>0xFF55</code></td>
+<td>65365</td>
+<td>第二编码器过热</td>
+<td>1.编码器实际温度过高<br>2.编码器异常</td>
+</tr>
+<tr>
+<td><code>0xFF56</code></td>
+<td>65366</td>
+<td>第二编码器电池欠电压故障</td>
+<td>1.编码器电池电压过低<br>2.编码器电池接线接触不良</td>
+</tr>
+<tr>
+<td><code>0xFF57</code></td>
+<td>65367</td>
+<td>控制模式设定错误</td>
+<td>伺服ON时，控制模式设定为驱动器不支持的模式，如NM、VL或IP，或者EtherCAT控制权时控制模式设置为PV或PT</td>
+</tr>
+<tr>
+<td><code>0xFF58</code></td>
+<td>65368</td>
+<td>上电位置偏差过大</td>
+<td>驱动器上电时，与上一次掉电保存位置不一致，超过设定阈值</td>
+</tr>
+<tr>
+<td><code>0xFF59</code></td>
+<td>65369</td>
+<td>第一编码器加速度异常故障</td>
+<td>1.编码器本身数据发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF60</code></td>
+<td>65376</td>
+<td>电机堵转</td>
+<td>1.机械负载存在卡死现象或堵转现象<br>2.电机抱闸未释放</td>
+</tr>
+<tr>
+<td><code>0xFF61</code></td>
+<td>65377</td>
+<td>电机过热</td>
+<td>1.电机负载过大<br>2.电机运行环境温度过高，超过允许范围<br>3.电机过热保护热偶电阻值设置错误<br>4.电机温度传感器异常<br>5.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF62</code></td>
+<td>65378</td>
+<td>增量式编码器Z信号异常</td>
+<td>1.编码器本身数据发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF63</code></td>
+<td>65379</td>
+<td>写EEPROM数据异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF64</code></td>
+<td>65380</td>
+<td>读EEPROM数据异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF65</code></td>
+<td>65381</td>
+<td>能耗制动电路异常</td>
+<td>伺服参数设置的能耗制动选择，与能耗制动电阻实际接线不一致</td>
+</tr>
+<tr>
+<td><code>0xFF66</code></td>
+<td>65382</td>
+<td>抱闸控制电路异常</td>
+<td>1.电机抱闸接线短路或接触不良<br>2.电机抱闸内部发生短路或接触不良<br>3.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF67</code></td>
+<td>65383</td>
+<td>CPU过热</td>
+<td>1.驱动器内部温度采样电路异常<br>2.驱动器运行环境温度超出了允许工作范围</td>
+</tr>
+<tr>
+<td><code>0xFF68</code></td>
+<td>65384</td>
+<td>CPU1过载</td>
+<td>1.驱动器运行受到噪音干扰<br>2.调试软件数据采集过大<br>3.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF69</code></td>
+<td>65385</td>
+<td>CPU2过载</td>
+<td>1.驱动器运行受到噪音干扰<br>2.调试软件数据采集过大<br>3.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF70</code></td>
+<td>65392</td>
+<td>CPU1握手失败</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF71</code></td>
+<td>65393</td>
+<td>DriveMaster通讯超时</td>
+<td>1.驱动器调试线缆断开或接触不良<br>2.驱动器调试串口通讯受到干扰</td>
+</tr>
+<tr>
+<td><code>0xFF72</code></td>
+<td>65394</td>
+<td>蓝牙通讯异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF73</code></td>
+<td>65395</td>
+<td>高速同步通讯异常</td>
+<td>1.高速龙门同步通信线接线错误或这接触不良<br>2.由于噪音干扰导致高速龙门通信异常<br>3.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF74</code></td>
+<td>65396</td>
+<td>TF卡异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF75</code></td>
+<td>65397</td>
+<td>TF卡通讯异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF76</code></td>
+<td>65398</td>
+<td>ESC内部访问错误</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF77</code></td>
+<td>65399</td>
+<td>伺服使能未准备好</td>
+<td>1.伺服ON时，驱动器处于实际电机且虚拟编码器模式<br>2.伺服ON时，编码器通信处于断开状态<br>3.伺服ON时，电机转速高于30rpm<br>4.伺服ON时，STO状态未解除<br>5.伺服ON时，直流母线电压过低，充电继电器未吸合<br>6.伺服ON时，动态制动状态未解除<br>7.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF78</code></td>
+<td>65400</td>
+<td>CPU2握手失败</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF79</code></td>
+<td>65401</td>
+<td>CPU1主任务超时</td>
+<td>1.驱动器运行受到噪音干扰<br>2.调试软件数据采集过大<br>3.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xFF80</code></td>
+<td>65408</td>
+<td>主电源掉电</td>
+<td>1.驱动器伺服ON状态下，发生了动力电源掉电<br>2.由于噪音干扰导致主电源掉电检测异常<br>3.伺服参数主电源掉电检测时间设置过小</td>
+</tr>
+<tr>
+<td><code>0xFF81</code></td>
+<td>65409</td>
+<td>直流母线充电继电器异常</td>
+<td>驱动器内部充电继电器发生异常</td>
+</tr>
+<tr>
+<td><code>0xFF82</code></td>
+<td>65410</td>
+<td>CPU内部错误</td>
+<td>1.驱动器固件运行异常<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF83</code></td>
+<td>65411</td>
+<td>位置实际值溢出</td>
+<td>位置模式下，当禁止无限位置控制时，位置实际值超出了允许的最大范围</td>
+</tr>
+<tr>
+<td><code>0xFF84</code></td>
+<td>65412</td>
+<td>第二编码器上电数据溢出</td>
+<td>驱动器上电时反馈位置值超出了编码器允许的最大范围</td>
+</tr>
+<tr>
+<td><code>0xFF85</code></td>
+<td>65413</td>
+<td>第一编码器内部异常2</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF86</code></td>
+<td>65414</td>
+<td>第二编码器内部异常2</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF87</code></td>
+<td>65415</td>
+<td>第一编码器内部异常3</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF88</code></td>
+<td>65416</td>
+<td>第二编码器内部异常3</td>
+<td>编码器内部状态异常</td>
+</tr>
+<tr>
+<td><code>0xFF89</code></td>
+<td>65417</td>
+<td>第二编码器加速度异常故障</td>
+<td>1.编码器本身数据发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xFF8A</code></td>
+<td>65418</td>
+<td>STO1电路诊断异常</td>
+<td>1.STO1触发或接线不良<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF8B</code></td>
+<td>65419</td>
+<td>STO2电路诊断异常</td>
+<td>1.STO2触发或接线不良<br>2.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF8C</code></td>
+<td>65420</td>
+<td>霍尔信号异常</td>
+<td>1.霍尔传感器本身信号发生异常<br>2.霍尔传感器接线线序错误或接触不良<br>3.由于噪音干扰导致霍尔信号异常</td>
+</tr>
+<tr>
+<td><code>0xFF8D</code></td>
+<td>65421</td>
+<td>编码器霍尔-AB信号欠相异常</td>
+<td>1.霍尔传感器或AB编码器本身信号发生异常<br>2.霍尔传感器或AB编码器接线线序错误或接触不良<br>3.由于噪音干扰导致霍尔或AB编码器信号异常</td>
+</tr>
+<tr>
+<td><code>0xFF8E</code></td>
+<td>65422</td>
+<td>第2位置跟随误差过大</td>
+<td>1.电机负载过大<br>2.控制参数不合适<br>3.抱闸释放动作异常<br>4.第2位置跟随误差过大判定阈值或判定时间设施过小</td>
+</tr>
+<tr>
+<td><code>0xFF8F</code></td>
+<td>65423</td>
+<td>STO接线异常</td>
+<td>STO1或STO2触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xFF90</code></td>
+<td>65424</td>
+<td>龙门位置跟随误差过大</td>
+<td>1.龙门主轴和从轴之间负载差异过大，导致两者之间位置误差超过了设定阈值<br>2.龙门主轴和从轴伺服驱动器或伺服电机规格不一致</td>
+</tr>
+<tr>
+<td><code>0xFF91</code></td>
+<td>65425</td>
+<td>龙门通讯异常</td>
+<td>1.高速龙门同步通信线接线错误或这接触不良<br>2.由于噪音干扰导致高速龙门通信异常<br>3.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF92</code></td>
+<td>65426</td>
+<td>龙门控制异常</td>
+<td>1.高速龙门同步通信线接线错误或这接触不良<br>2.由于噪音干扰导致高速龙门通信异常<br>3.驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFF93</code></td>
+<td>65427</td>
+<td>第2速度跟随误差过大</td>
+<td>1.电机负载过大<br>2.控制参数不合适<br>3.抱闸释放动作异常<br>4.第2速度跟随误差过大判定阈值或判定时间设施过小</td>
+</tr>
+<tr>
+<td><code>0xE000</code></td>
+<td>57344</td>
+<td>控制电源欠压告警</td>
+<td>1.24V控制电源异常<br>2.24V控制电源接线错误,或接触不良<br>3.24V控制电源负载过大<br>4.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xE001</code></td>
+<td>57345</td>
+<td>环境温度过高</td>
+<td>1.驱动器运行环境温度超出了允许工作范围<br>2.驱动器内部温度采样电路异常</td>
+</tr>
+<tr>
+<td><code>0xE002</code></td>
+<td>57346</td>
+<td>STO触发</td>
+<td>STO1或STO2触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xE003</code></td>
+<td>57347</td>
+<td>转矩监测饱和告警</td>
+<td>1.电机负载过大，超过了转矩监测告警阈值<br>2.转矩饱和监测阈值设置过小</td>
+</tr>
+<tr>
+<td><code>0xE004</code></td>
+<td>57348</td>
+<td>CPU1过载告警</td>
+<td>1.驱动器运行受到噪音干扰<br>2.调试软件数据采集过大<br>3.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xE005</code></td>
+<td>57349</td>
+<td>CPU2过载告警</td>
+<td>1.驱动器运行受到噪音干扰<br>2.调试软件数据采集过大<br>3.驱动器内部电路异常</td>
+</tr>
+<tr>
+<td><code>0xE006</code></td>
+<td>57350</td>
+<td>更改了重上电有效参数</td>
+<td>更改了重新上电有效的参数</td>
+</tr>
+<tr>
+<td><code>0xE007</code></td>
+<td>57351</td>
+<td>急停开关触发</td>
+<td>急停输入开关触发或接线不良</td>
+</tr>
+<tr>
+<td><code>0xE008</code></td>
+<td>57352</td>
+<td>机械原点未标定</td>
+<td>未标定机械原点</td>
+</tr>
+<tr>
+<td><code>0xE009</code></td>
+<td>57353</td>
+<td>电机过载告警</td>
+<td>1.电机负载过大<br>2.电机加减速时间设置过小<br>3.电机参数设置错误<br>4.抱闸释放动作异常<br>5.电机选型错误,功率过小(比如大功率驱动器,带载小功率电机长时间满载高速运行)<br>6.驱动器内部电流采样电路异常</td>
+</tr>
+<tr>
+<td><code>0xE010</code></td>
+<td>57360</td>
+<td>转速限制告警</td>
+<td>由于驱动器输入电源电压过低而导致电机转速被限制</td>
+</tr>
+<tr>
+<td><code>0xE011</code></td>
+<td>57361</td>
+<td>直流母线欠压告警</td>
+<td>1.驱动器动力输入电源电压过低<br>2.驱动器内部电压采样电路异常<br>3.驱动器功率回路设置错误,220V供电设置为380V供电<br>4.驱动器动力输入电源线断开</td>
+</tr>
+<tr>
+<td><code>0xE012</code></td>
+<td>57362</td>
+<td>故障历史记录异常</td>
+<td>1 历史故障记录异常<br>2 驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xE013</code></td>
+<td>57363</td>
+<td>AD校正系数无效</td>
+<td>1.驱动器内部异常<br>2.AD校正系数错误</td>
+</tr>
+<tr>
+<td><code>0xE014</code></td>
+<td>57364</td>
+<td>CoE通讯参数异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xE015</code></td>
+<td>57365</td>
+<td>伺服参数恢复默认值</td>
+<td>伺服参数恢复了默认值</td>
+</tr>
+<tr>
+<td><code>0xE016</code></td>
+<td>57366</td>
+<td>不支持设定控制模式</td>
+<td>伺服OFF时，控制模式设定为NM、VL或IP等不支持的模式</td>
+</tr>
+<tr>
+<td><code>0xE017</code></td>
+<td>57367</td>
+<td>第一编码器电池欠电压告警</td>
+<td>1.编码器电池电压过低<br>2.编码器电池接线接触不良</td>
+</tr>
+<tr>
+<td><code>0xE018</code></td>
+<td>57368</td>
+<td>第二编码器电池欠电压告警</td>
+<td>1.编码器电池电压过低<br>2.编码器电池接线接触不良</td>
+</tr>
+<tr>
+<td><code>0xE019</code></td>
+<td>57369</td>
+<td>驱动器内部告警</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xE020</code></td>
+<td>57376</td>
+<td>第一编码器通信异常告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE021</code></td>
+<td>57377</td>
+<td>第二编码器通信异常告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE022</code></td>
+<td>57378</td>
+<td>第一编码器通信超时告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE023</code></td>
+<td>57379</td>
+<td>第二编码器通信超时告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE024</code></td>
+<td>57380</td>
+<td>第一编码器数据异常告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE025</code></td>
+<td>57381</td>
+<td>第二编码器数据异常告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE026</code></td>
+<td>57382</td>
+<td>位置限位告警</td>
+<td>单方向运行至机械限位，导致硬件限位触发</td>
+</tr>
+<tr>
+<td><code>0xE027</code></td>
+<td>57383</td>
+<td>位置规划参数异常告警</td>
+<td>1.规划速度，或者规划加速度，或者规划减速度设置为0<br>2.规划减速度过小，使得电机最高速度下的减速时间超出了受控停机允许时间规定的数值</td>
+</tr>
+<tr>
+<td><code>0xE028</code></td>
+<td>57384</td>
+<td>SDO写入失败告警</td>
+<td>由于设定数值超出对象允许范围，导致SDO对象写入失败</td>
+</tr>
+<tr>
+<td><code>0xE029</code></td>
+<td>57385</td>
+<td>寻原点配置错误</td>
+<td>1.寻原点参数设置与实际编码器类型不匹配<br>2.未配置与设置的寻原点方法相匹配的DI信号<br>3.寻原点方法设置非CiA402标准规定的数值</td>
+</tr>
+<tr>
+<td><code>0xE030</code></td>
+<td>57392</td>
+<td>编码器内部告警</td>
+<td>1.编码器本身发生异常<br>2.编码器线缆线序错误或接触不良<br>3.由于噪音干扰导致编码器数据异常</td>
+</tr>
+<tr>
+<td><code>0xE031</code></td>
+<td>57393</td>
+<td>能耗制动电阻过载告警</td>
+<td>1.电机频繁进行快速停止操作导致能耗制动能量过大<br>2.能耗制动电阻功率设置与实际电阻不一致</td>
+</tr>
+<tr>
+<td><code>0xE032</code></td>
+<td>57394</td>
+<td>动态制动停机超时告警</td>
+<td>动态制动停机时，电机速度减速到受控停机完成速度阈值时间过长，超出了受控停机允许延迟时间。</td>
+</tr>
+<tr>
+<td><code>0xE033</code></td>
+<td>57395</td>
+<td>SD卡载入异常</td>
+<td>驱动器内部异常</td>
+</tr>
+<tr>
+<td><code>0xFFFF</code></td>
+<td>65535</td>
+<td>EtherCat通信丢失</td>
+<td>soc无法识别到机械臂从站</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../reference/ROS2/control_node/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Control">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Control
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../development/" class="md-footer__link md-footer__link--next" aria-label="Next: 开发指南">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                开发指南
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://code.agibot.com/genie-edge-engineering/gdk" target="_blank" rel="noopener" title="code.agibot.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.sections", "navigation.expand", "navigation.path", "navigation.indexes", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.action.view", "content.footnote.tooltips", "header.autohide", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.prune", "navigation.tracking", "search.suggest", "search.boost", "toc.follow", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

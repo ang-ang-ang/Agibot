@@ -1,0 +1,16 @@
+# Agibot GDK Python包依赖
+
+# 核心依赖
+pybind11>=2.6.0
+numpy>=1.19.0
+
+# 构建工具
+setuptools>=45
+wheel
+
+# 系统依赖 (通过apt安装)
+# sudo apt install build-essential cmake libprotobuf-dev protobuf-compiler
+
+# 可选依赖
+protobuf>=5.28.3
+

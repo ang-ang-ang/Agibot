@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/imu_example.dir/src/imu_example.cpp.o -o imu_example   -L/home/agi/app/gdk/build_dep/cpp/x86_64/lib  -Wl,-rpath,/home/agi/app/gdk/build_dep/cpp/x86_64/lib -lgdk_adapter 

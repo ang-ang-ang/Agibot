@@ -1,0 +1,37 @@
+[
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/mc_example.dir/src/mc_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/mc_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/mc_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/pnc_example.dir/src/pnc_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/pnc_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/pnc_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/camera_example.dir/src/camera_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/camera_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/camera_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/imu_example.dir/src/imu_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/imu_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/imu_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/lidar_example.dir/src/lidar_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/lidar_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/lidar_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/robot_body_example.dir/src/robot_body_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/robot_body_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/robot_body_example.cpp"
+},
+{
+  "directory": "/home/sir/.cache/agibot/app/gdk/examples/cpp/build",
+  "command": "/usr/bin/g++  -I/home/agi/app/gdk/build_dep/cpp/x86_64/include -g -std=gnu++17 -o CMakeFiles/slam_example.dir/src/slam_example.cpp.o -c /home/sir/.cache/agibot/app/gdk/examples/cpp/src/slam_example.cpp",
+  "file": "/home/sir/.cache/agibot/app/gdk/examples/cpp/src/slam_example.cpp"
+}
+]
